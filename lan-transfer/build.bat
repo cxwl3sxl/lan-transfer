@@ -21,10 +21,10 @@ python -m pip install -q --upgrade pip
 python -m pip install -q pyinstaller qrcode pystray pillow
 
 echo [3/5] 打包 LanTransfer.exe（控制台版）...
-python -m PyInstaller --noconfirm --onefile --name LanTransfer --distpath pkg_console --workpath pkg_build_c --add-data "index.html;." lan_transfer.py
+python -m PyInstaller --noconfirm --onefile --name LanTransfer --icon lan-transfer.ico --distpath pkg_console --workpath pkg_build_c --add-data "index.html;." --add-data "lan-transfer.ico;." lan_transfer.py
 
 echo [4/5] 打包 LanTransferWindowed.exe（托盘版）...
-python -m PyInstaller --noconfirm --onefile --windowed --name LanTransferWindowed --distpath pkg_windowed --workpath pkg_build_w --add-data "index.html;." lan_transfer.py
+python -m PyInstaller --noconfirm --onefile --windowed --name LanTransferWindowed --icon lan-transfer.ico --distpath pkg_windowed --workpath pkg_build_w --add-data "index.html;." --add-data "lan-transfer.ico;." lan_transfer.py
 
 echo [5/5] 合并到 dist\ 并清理临时目录 ...
 if not exist dist mkdir dist

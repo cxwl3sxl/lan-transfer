@@ -205,6 +205,7 @@ RECEIVED_DIR = os.path.join(os.path.expanduser("~"), "LanTransfer", "received")
 FILES_DIR = os.path.join(RECEIVED_DIR, "files")
 HISTORY_FILE = os.path.join(RECEIVED_DIR, "history.jsonl")
 INDEX_FILE = os.path.join(DATA_DIR, "index.html")
+ICON_FILE = os.path.join(DATA_DIR, "lan-transfer.ico")
 
 # ---- 接收记录（内存镜像 + jsonl 持久化）----
 items = []          # list[dict]，按接收先后排序
@@ -722,11 +723,17 @@ def _set_clipboard(text):
 
 
 def make_icon_image(size=64):
-    """生成一个简单的「上/下箭头」托盘图标（无需外部图片文件）。"""
+    """托盘图标：优先使用 lan-transfer.ico，缺失时回退到代码绘制的箭头图标。"""
     try:
         from PIL import Image, ImageDraw
     except Exception:
         return None
+    if os.path.isfile(ICON_FILE):
+        try:
+            with Image.open(ICON_FILE) as ico:
+                return ico.convert("RGBA").resize((size, size), Image.Resampling.LANCZOS)
+        except Exception:
+            pass
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([2, 2, size - 2, size - 2], radius=14, fill=(79, 110, 247, 255))

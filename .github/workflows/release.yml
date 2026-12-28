@@ -28,10 +28,10 @@ jobs:
         run: python -m pip install --upgrade pip pyinstaller qrcode pystray pillow
 
       - name: Build console exe
-        run: python -m PyInstaller --noconfirm --onefile --name LanTransfer --distpath pkg_console --workpath pkg_build_c --add-data "index.html;." lan_transfer.py
+        run: python -m PyInstaller --noconfirm --onefile --name LanTransfer --icon lan-transfer.ico --distpath pkg_console --workpath pkg_build_c --add-data "index.html;." --add-data "lan-transfer.ico;." lan_transfer.py
 
       - name: Build windowed (tray) exe
-        run: python -m PyInstaller --noconfirm --onefile --windowed --name LanTransferWindowed --distpath pkg_windowed --workpath pkg_build_w --add-data "index.html;." lan_transfer.py
+        run: python -m PyInstaller --noconfirm --onefile --windowed --name LanTransferWindowed --icon lan-transfer.ico --distpath pkg_windowed --workpath pkg_build_w --add-data "index.html;." --add-data "lan-transfer.ico;." lan_transfer.py
 
       - name: Package zip
         shell: pwsh
