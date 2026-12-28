@@ -49,32 +49,34 @@
 
 ## 🚀 快速开始
 
-### 方式一：双击 exe（无需安装 Python）
+### 方式一：下载 exe（无需安装 Python，推荐）
 
-`dist/` 下有两个打包好的独立可执行文件，直接双击即可运行（首次可能被防火墙提示，放行即可）：
+到本仓库的 [Releases](https://github.com/cxwl3sxl/lan-transfer/releases/latest) 页面下载 `lan-transfer-win-x64.zip`，解压后双击即可运行（首次可能被防火墙提示，放行即可）：
 
 | 文件 | 说明 |
-|---|---|
+| --- | --- |
 | `LanTransfer.exe` | 控制台版：弹终端窗口显示二维码，`Ctrl+C` 停止 |
 | `LanTransferWindowed.exe` | **托盘版（推荐）**：无黑框窗口，最小化到系统托盘，右键托盘图标可「打开接收页面 / 复制链接 / 打开接收文件夹 / 退出」 |
 
 收到的文件保存在用户主目录下的 `LanTransfer/received/files/`（如 `C:\Users\你的用户名\LanTransfer\received\files\`）。
 
-### 方式二：双击脚本
+### 方式二：双击脚本（源码运行）
 
-1. 双击 `start.bat`
-2. 首次运行会自动安装依赖 `qrcode`
-3. 服务启动后，终端会显示二维码，浏览器会自动打开接收页面
-4. 用手机扫描二维码，即可发送文字/文件
+1. 下载源码，进入 `lan-transfer/` 子目录
+2. 双击 `start.bat`（需先安装 Python 3.8+ 并勾选 "Add to PATH"）
+3. 首次运行会自动安装依赖
+4. 服务启动后，终端会显示二维码，浏览器会自动打开接收页面
+5. 用手机扫描二维码，即可发送文字/文件
 
 ### 方式三：手动命令
 
 ```bash
+cd lan-transfer
 pip install -r requirements.txt
 python lan_transfer.py
 ```
 
-可选参数：
+可选参数（在 `lan-transfer/` 子目录里执行）：
 
 ```bash
 python lan_transfer.py 9000           # 指定端口（默认 12666）
